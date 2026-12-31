@@ -1,0 +1,48 @@
+#INSERT NODE AT BEG
+void insertathead(Node* &head,int val){
+   Node* newNode= new Node(val);
+   newNode->Next=head;
+   head=newNode;
+}
+- Time: O(1)
+- Auxiliary space: O(1) (excluding the newly allocated node)
+
+#Insertion at the end
+void insertattail(Node* &head,int val){
+    Node* newnode=new Node(val);
+    if(head==NULL){
+      head=newnode;
+      return;
+    }
+    Node* temp=head;
+    while(temp->next!=NULL){
+        temp=temp->next;
+    }
+    temp->next=newnode;
+  }
+- Time: O(n)
+- Auxiliary space: O(1)
+
+#INSERT AT A GIVEN POSITION
+void insertAtPosition(Node* &head,int pos,int val){
+    if(pos<1){
+    return;
+    }
+    if(pos==1){
+       insertathead(head,val);
+       return;
+    }
+    Node* newNode=new Node(val);
+    Node* temp=head;
+    for(int i=1;i<pos-1 && temp!=NULL;i++){
+        temp=temp->next;
+    }
+    if(temp==NULL){
+      delete newNode;
+      return;
+    }
+    newNode->next=temp->next;
+    temp->next=newNode;
+  }
+
+  Complexity: O(n) time, O(1) auxiliary space
