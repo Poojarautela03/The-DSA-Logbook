@@ -1,0 +1,50 @@
+---------------------------------------------------------------
+#Deletion from the beginning
+void deleteatHead(Node* &head){
+     if(head==NULL) return;
+     Node* temp=head;
+     head=head->next;
+     delete temp;
+}
+
+Complexity: O(1) time
+------------------------------------------------------------
+
+#Deletion from the end
+void delattail(Node* &head){
+   if(head==NULL) return;
+   if(head->next=Null){
+   delete head;
+   head=NULL;
+   return;
+   }
+   Node *temp=head;
+   while(temp->next->next!=NULL){
+        temp=temp->next;
+   }
+   delete temp->next;
+   temp->next=NULL;
+}
+
+Complexity: O(n) time, O(1) auxiliary space.
+--------------------------------------------------------------  
+
+#Deletion at a given position
+void delatPosition(Node* &head,int pos){
+    if(head=NULL||pos<1) return;
+    if(pos==1){
+      delathead(head);
+      return;
+    }
+    Node* temp=head;
+    for(int i=1;i<pos-1 && temp!=NULL;i++){
+        temp=temp->next;
+    }
+    if(temp==NULL||temp->next==NULL) return;
+    Node* delnode=temp->next;
+    temp->next=delnode->next;
+    delete delnode;
+  }
+
+  TC-O(n)
+  -----------------------------------------------------------------------
