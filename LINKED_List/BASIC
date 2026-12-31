@@ -1,0 +1,31 @@
+#Creating a Node in C++
+class Node{
+public:
+   int data;
+   Node* next;
+   Node(int val){
+     data=val;
+     next=NULL;
+   }
+}
+
+#creating a linked list
+Node* first=new Node(10);
+Node* sec=new Node(20);
+Node* third = new Node(30);
+first->next=sec;
+sec->next=third;
+
+#Traversing a Linked List
+void printList(Node *head){
+     Node* temp=head;
+  while(temp!=NULL){
+     cout<<temp->data<<" ";
+    temp=temp->next;
+  }
+}
+Time complexity: O(n)
+
+Space complexity: O(1)
+
+
