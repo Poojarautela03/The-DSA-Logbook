@@ -11,3 +11,6 @@ class Solution{
             return slow;
 
       }
+
+- Time: O(n)
+- Auxiliary space: O(1)
